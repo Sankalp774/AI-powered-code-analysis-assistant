@@ -1,0 +1,31 @@
+# Core dependencies for AI-powered code refactoring
+
+# TreeSitter for AST parsing - converts source code into structured trees
+# Using direct tree-sitter API for Windows + Python 3.11 stability
+# Note: tree-sitter 0.21+ requires Language() wrapper for PyCapsule
+tree-sitter>=0.21.0
+tree-sitter-python
+
+# Transformers for CodeBERT embeddings - detects code similarity and patterns
+transformers==4.35.0
+torch==2.1.0
+sentencepiece==0.1.99
+numpy>=1.24.0
+
+# LangChain for orchestration - chains together parsing, analysis, and optimization
+langchain==0.0.350
+langchain-community==0.0.10
+
+# GitHub API integration
+PyGithub==1.59.1
+requests==2.31.0
+
+# Utilities
+python-dotenv==1.0.0
+colorama==0.4.6  # For colored terminal output
+tqdm==4.66.1  # Progress bars
+
+# Testing
+pytest==7.4.3
+pytest-cov==4.1.0
+
