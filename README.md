@@ -1,7 +1,7 @@
 # AI-Powered Code Analysis Assistant (CLI)
 
-> **Academic stage:** **4th year** AI + SE · **Created:** January 2026  
-> **Learning focus:** Static analysis · TreeSitter ASTs · code smells · CodeBERT embeddings · LangChain-style orchestration · safe-by-design tooling (no code execution)
+> **Created:** (2026-01-18)  
+> **Latest update:** (2026-07-22) — JSON analysis export + CLI research-core README (pairs with RefactorAI)
 
 ## About
 
