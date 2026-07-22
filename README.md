@@ -1,101 +1,55 @@
 # AI-Powered Code Analysis Assistant (CLI)
 
-Static **code analysis CLI** that finds smells, similar code blocks, and refactor suggestions **without executing** user code.
+Static analysis pipeline for Python: **AST → smells → CodeBERT similarity → refactor hints**, without executing user code.
 
-> **Related project:** For the full product UI (Monaco editor, Docker, local/cloud LLMs), see  
-> **[RefactorAI — AI-Code-Refactor-and-Optimization](https://github.com/Sankalp774/AI-Code-Refactor-and-Optimization)**  
-> This repo is the earlier **CLI / research prototype** (TreeSitter + CodeBERT + LangChain).
+> **Product UI successor:** [RefactorAI](https://github.com/Sankalp774/AI-Code-Refactor-and-Optimization)  
+> This repo is the **CLI research core** — keep both: systems depth here, product polish there.
 
-## Features
-
-- **Safe static analysis only** — no compile/execute of user code  
-- **AST parsing** via TreeSitter (Python)  
-- **Anti-pattern detection** — long functions, deep nesting, magic numbers, etc.  
-- **Similarity / duplication hints** via CodeBERT embeddings  
-- **Refactor suggestions** with structured output  
-- **Optional GitHub repo scan** (read-only API)
-
-## Stack
-
-| Component | Library |
-|-----------|---------|
-| AST | tree-sitter, tree-sitter-python |
-| Embeddings | Transformers + CodeBERT |
-| Orchestration | LangChain |
-| GitHub | PyGithub |
-| CLI | argparse + colorama |
-
-## Layout
+## Pipeline
 
 ```text
-main.py                 # CLI entry
-src/
-  file_loader.py
-  ast_parser.py
-  pattern_detector.py
-  embeddings.py
-  refactor_engine.py
-  github_analyzer.py
-  orchestrator.py
-tests/
-example_code.py         # sample input for local demos
-requirements.txt
+files → safe load → TreeSitter AST → pattern detector
+                   → CodeBERT embeddings → similar blocks
+                   → refactor engine → structured report (JSON)
 ```
 
-## Setup
+## Quickstart
 
 ```bash
-python3 -m venv .venv
-source .venv/bin/activate
+python3 -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
-```
 
-Optional GitHub token (private/higher rate limits):
-
-```bash
-cp .env.example .env   # if present
-# GITHUB_TOKEN=ghp_...
-```
-
-## Usage
-
-```bash
-# Analyze a file or directory
-python main.py analyze path/to/file.py
-python main.py analyze path/to/directory/
-
-# Explain a file
-python main.py explain path/to/file.py
-
-# Analyze a public GitHub repo (rate-limited without token)
-python main.py github owner/repo
-```
-
-Try the included sample:
-
-```bash
 python main.py analyze example_code.py
+python export_report.py example_code.py -o metrics/report.json
+pytest tests/ -q
 ```
 
-## Tests
+## Engineering highlights
 
-```bash
-pytest tests/ -v
-```
+| Capability | Module |
+|------------|--------|
+| Safe loading | `src/file_loader.py` |
+| AST | `src/ast_parser.py` |
+| Smell detection | `src/pattern_detector.py` |
+| Semantic similarity | `src/embeddings.py` |
+| Suggestions | `src/refactor_engine.py` |
+| Orchestration | `src/orchestrator.py` |
+| JSON reports | `src/report.py`, `export_report.py` |
 
-## What I built
+## Interview talking points
 
-- Modular analysis pipeline (load → parse → detect → embed → suggest)  
-- Safety-first design (static only)  
-- CLI suitable for CI experiments  
+- Static-only design (security conscious)  
+- Modular stages you can unit-test independently  
+- Embeddings for duplication beyond pure AST  
+- Explicit JSON schema for CI integration  
 
 ## Limitations
 
-- Python-first TreeSitter grammar in practice  
-- CodeBERT downloads are large; first run is slow  
-- Suggestions are assistive, not always correct — review before applying  
-- Superseded as a **product** by RefactorAI; kept for architecture/CLI portfolio depth  
+- Python-first  
+- CodeBERT download is heavy  
+- Suggestions need human review  
+- Prefer RefactorAI when demonstrating UX / LLM refactor loops  
 
-## License
+## Author
 
-Use freely for portfolio and learning. Add an MIT LICENSE if redistributing.
+Sankalp Sahu
