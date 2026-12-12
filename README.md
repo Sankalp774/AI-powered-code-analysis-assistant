@@ -1,7 +1,5 @@
 # AI-Powered Code Analysis Assistant (CLI)
 
-![AI-powered-code-analysis-assistant project poster](docs/artwork/project-poster.png)
-
 > **Created:** (2026-01-18)  
 > **Latest update:** (2026-07-22) — JSON analysis export + CLI research-core README (pairs with RefactorAI)
 
